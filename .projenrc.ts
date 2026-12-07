@@ -2,6 +2,9 @@ const { AwsCdkConstructLibrary } = require('projen/lib/awscdk');
 const { NpmAccess } = require('projen/lib/javascript');
 const CDK_VERSION = '2.207.0';
 const project = new AwsCdkConstructLibrary({
+  buildWorkflow: false,
+  depsUpgrade: false,
+  stale: false,
   author: 'Bharat Parmar',
   authorAddress: 'bharat.parmar@smallcase.com',
   cdkVersion: `${CDK_VERSION}`,
@@ -28,9 +31,7 @@ const project = new AwsCdkConstructLibrary({
     workflow: false,
   },
   githubOptions: {
-    pullRequestLintOptions: {
-      runsOn: 'ubuntu-latest',
-    },
+    pullRequestLint: false,
   },
   // publishToPypi: {
   //   distName: 'cdk-rds-module',
